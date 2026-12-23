@@ -46,6 +46,24 @@ The gallery is generated from the actual responsive web interface using fictiona
 
 <!-- SCREENSHOT_GALLERY -->
 
+### Sales analytics
+
+![Siply sales dashboard](docs/screenshots/dashboard.jpg)
+
+### Point of sale
+
+![Siply point of sale](docs/screenshots/pos.jpg)
+
+### Order preparation and inventory
+
+<table><tr><td><img src="docs/screenshots/orders.jpg" alt="Live order preparation board"></td><td><img src="docs/screenshots/catalog.jpg" alt="Product catalogue and stock"></td></tr></table>
+
+### Mobile waiter web app
+
+<img src="docs/screenshots/waiter-mobile.jpg" alt="Mobile waiter POS" width="340">
+
+<!-- END_SCREENSHOT_GALLERY -->
+
 ## Get started
 
 ### Android

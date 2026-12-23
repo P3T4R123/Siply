@@ -5,11 +5,11 @@ const path = require('node:path');
   await fs.mkdir('docs/screenshots', { recursive: true });
   const browser = await chromium.launch({ headless: true });
   const pages = [
-    ['dashboard', 1440, 1300, '?tab=dashboard'],
-    ['pos', 1440, 1000, '?tab=pos'],
-    ['orders', 1440, 900, '?tab=orders'],
-    ['catalog', 1440, 980, '?tab=catalog'],
-    ['waiter-mobile', 450, 960, '?mode=waiter&tab=pos'],
+    ['dashboard', 1440, 1255, '?tab=dashboard'],
+    ['pos', 1440, 845, '?tab=pos'],
+    ['orders', 1440, 1110, '?tab=orders'],
+    ['catalog', 1440, 1020, '?tab=catalog'],
+    ['waiter-mobile', 450, 920, '?mode=waiter&tab=pos'],
   ];
   try {
     for (const [name, width, height, query] of pages) {
@@ -21,6 +21,11 @@ const path = require('node:path');
       await page.goto('http://127.0.0.1:8123/' + query);
       await page.addScriptTag({ path: 'docs/preview/fixture.js' });
       await page.locator('#adminPanel').waitFor({ state: 'visible' });
+      if (name === 'waiter-mobile') {
+        await page.locator('[data-category="Kava"]').click();
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+        if (overflow) throw new Error('Mobile viewport overflows horizontally');
+      }
       if (errors.length) throw new Error(errors.join('\n'));
       await page.screenshot({ path: 'docs/screenshots/' + name + '.jpg', type: 'jpeg', quality: 87, animations: 'disabled' });
       await context.close();

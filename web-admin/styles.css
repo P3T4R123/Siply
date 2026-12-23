@@ -1158,3 +1158,23 @@ body.waiter-mode .topbar {
     grid-template-columns: 1fr;
   }
 }
+
+/* Allow mobile grid children and the horizontal category scroller to shrink. */
+@media (max-width: 820px) {
+  .admin,
+  .tab-panel,
+  .pos-layout {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pos-layout > .panel,
+  .product-cards,
+  .product-card,
+  .chips {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .product-card strong {
+    overflow-wrap: anywhere;
+  }
+}
